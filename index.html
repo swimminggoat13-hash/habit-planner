@@ -5,7 +5,8 @@
 <title>Annual habit planner</title>
 <meta name="claude:search" content="A yearly habit tracker. Add your own daily habits, tick them off on a month-by-month grid, log your mood from bad to amazing, and watch a full-year heat map and line graphs update as you tick. Shows best streaks for each habit. Similar to a bullet-journal habit tracker or a wall calendar. Progress is saved in your browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap">
+<meta name="theme-color" content="#EDF0F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F8B8D'/%3E%3Cpath d='M18 34l9 9 19-21' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#EDF0F5;--surface:#fff;--ink:#17213B;--muted:#586277;--line:#D3D9E4;--on:#fff;--empty:#E1E6EF;--heat:#0F8B8D;--focus:#1D6FD6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -13,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0F1523;--surface:#171F33;--ink:#E8ECF5;--muted:#9AA5BD;--line:#2A3550;--on:#0F1523;--empty:#232D47;--heat:#4FD1D3;--focus:#7FB0FF;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:28px 16px 56px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
 h1{margin:0;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1;font-weight:800;letter-spacing:-.025em}
@@ -134,8 +135,8 @@ const k=(y,m,d)=>y+"-"+pad(m+1)+"-"+pad(d);
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=new Date(),todayKey=k(now.getFullYear(),now.getMonth(),now.getDate());
-let year=now.getMonth()===11?now.getFullYear()+1:now.getFullYear();
-let month=year===now.getFullYear()?now.getMonth():0;
+let year=now.getFullYear();
+let month=now.getMonth();
 let confirmId=null;
 let state={habits:[{id:"h1",name:"Move for 30 minutes",color:COLORS[0]},{id:"h2",name:"Read 20 pages",color:COLORS[1]},{id:"h3",name:"Lights out by 11",color:COLORS[2]}],log:{},mood:{}};
 try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);if(p&&Array.isArray(p.habits)&&p.log){p.mood=p.mood||{};state=p}}}catch(e){}
